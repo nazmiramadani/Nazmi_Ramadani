@@ -109,7 +109,7 @@ export const EDUCATION_LIST: EducationItem[] = [
     degree: 'Mahasiswa',
     period: '2025 – Now',
     description:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+      'Saya Mahasiswa baik hati tidak sombong dan rajin menabung.',
     logo: '/images/logo-unmul.jpg',
     logoLabel: 'Logo Univ',
   },
@@ -119,7 +119,7 @@ export const EDUCATION_LIST: EducationItem[] = [
     degree: 'Siswa',
     period: '2022 – 2025',
     description:
-      'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+      'Alumni SMA Negeri 1 Barabai yang sangat teladan.',
     logo: '/images/logo-sma.jpg',
     logoLabel: 'Logo Sekolah',
   },
@@ -132,17 +132,17 @@ export const ORGANIZATION_LIST: OrganizationItem[] = [
     role: 'Staff Department Human Resources Development (HRD)',
     period: '2026',
     description:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse.',
+      'Staff Dept HRD Kabinet Dirgawanan 2026 yang sangat asixxx',
     logo: '/images/logo-inforsa.jpg',
     logoLabel: 'Logo Organisasi',
   },
   {
     id: 'org-2',
     name: 'UKM Bulutangkis Unmul',
-    role: 'Ketua UKM',
+    role: 'Anggota',
     period: '2027 – Now',
     description:
-      'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Excepteur sint occaecat cupidatat non proident.',
+      'Ingin jadi pemain Badminton yang hebat dengan smash 999 KPJ.',
     logo: '/images/logo-ukm-bulutangkis.png',
     logoLabel: 'Logo Organisasi',
   },
