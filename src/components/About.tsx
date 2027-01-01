@@ -14,6 +14,7 @@ import {
   SITE_CONFIG,
 } from '../data/portfolioData'
 import { TopographyBackground } from './TopographyBackground'
+import { SpotlightCard } from './SpotlightCard'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -70,27 +71,31 @@ export function About() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.25 }}
             variants={fadeUp}
-            className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0B1226]/55 p-7 backdrop-blur-xl sm:p-8"
+            className="h-full"
           >
-            <div>
-              <h3 className="font-display text-3xl font-bold leading-tight tracking-[-0.025em] text-[#F0F0FF] sm:text-4xl">
-                {SITE_CONFIG.greeting}
-              </h3>
-              <p className="mt-4 text-sm font-medium text-slate-300 sm:text-base">
-                {SITE_CONFIG.roleSubtitle}
-              </p>
-            </div>
+            <SpotlightCard className="h-full rounded-3xl border border-white/10 bg-[#0B1226]/55 p-7 backdrop-blur-xl transition-colors duration-300 hover:border-[#2C67ED]/40 sm:p-8">
+              <div className="flex h-full flex-col justify-between">
+                <div>
+                  <h3 className="font-display text-3xl font-bold leading-tight tracking-[-0.025em] text-[#F0F0FF] sm:text-4xl">
+                    {SITE_CONFIG.greeting}
+                  </h3>
+                  <p className="mt-4 text-sm font-medium text-slate-300 sm:text-base">
+                    {SITE_CONFIG.roleSubtitle}
+                  </p>
+                </div>
 
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => scrollToSection('contact')}
-                className="inline-flex items-center gap-2.5 rounded-xl bg-[#2C67ED] px-6 py-3.5 text-sm font-semibold text-white shadow-brand transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F56D6] hover:shadow-brand-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C67ED]"
-              >
-                <MessageSquare className="h-4 w-4" />
-                Hubungi Saya
-              </button>
-            </div>
+                <div className="mt-8">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('contact')}
+                    className="inline-flex items-center gap-2.5 rounded-xl bg-[#2C67ED] px-6 py-3.5 text-sm font-semibold text-white shadow-brand transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1F56D6] hover:shadow-brand-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2C67ED]"
+                  >
+                    <MessageSquare className="h-4 w-4" />
+                    Hubungi Saya
+                  </button>
+                </div>
+              </div>
+            </SpotlightCard>
           </motion.div>
 
           {/* Kolom tengah: Foto profil di tengah */}
@@ -132,24 +137,28 @@ export function About() {
                 transition: { duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] },
               },
             }}
-            className="flex flex-col justify-between rounded-3xl border border-white/10 bg-[#0B1226]/55 p-7 backdrop-blur-xl sm:p-8"
+            className="h-full"
           >
-            <div className="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-              {SITE_CONFIG.aboutParagraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
+            <SpotlightCard className="h-full rounded-3xl border border-white/10 bg-[#0B1226]/55 p-7 backdrop-blur-xl transition-colors duration-300 hover:border-[#2C67ED]/40 sm:p-8">
+              <div className="flex h-full flex-col justify-between">
+                <div className="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  {SITE_CONFIG.aboutParagraphs.map((paragraph, idx) => (
+                    <p key={idx}>{paragraph}</p>
+                  ))}
+                </div>
 
-            <div className="mt-8">
-              <button
-                type="button"
-                onClick={() => scrollToSection('portfolio')}
-                className="group inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-[#F0F0FF] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2C67ED]/60 hover:bg-[#2C67ED]/15"
-              >
-                Lihat Projek
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
-            </div>
+                <div className="mt-8">
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('portfolio')}
+                    className="group inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-[#F0F0FF] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2C67ED]/60 hover:bg-[#2C67ED]/15"
+                  >
+                    Lihat Projek
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  </button>
+                </div>
+              </div>
+            </SpotlightCard>
           </motion.div>
         </div>
 
@@ -178,49 +187,51 @@ export function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.55, delay: index * 0.08 }}
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0B1226]/55 p-6 backdrop-blur-xl transition-all duration-300 hover:border-[#2C67ED]/40 hover:bg-[#0B1226]/75 sm:p-7"
+                className="group"
               >
-                <div className="flex items-start justify-between gap-4">
-                  {/* Slot Logo Universitas / Sekolah */}
-                  {/* TODO: Masukkan path logo di src/data/portfolioData.ts pada properti logo */}
-                  <div
-                    data-placeholder={`education-logo-${edu.id}`}
-                    className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center overflow-hidden rounded-2xl border transition-colors ${
-                      edu.logo
-                        ? 'border-white/25 bg-white p-1 shadow-md'
-                        : 'border-dashed border-white/20 bg-white/[0.04] text-slate-400 group-hover:border-[#2C67ED]/50'
-                    }`}
-                  >
-                    {edu.logo ? (
-                      <img
-                        src={edu.logo}
-                        alt={edu.institution}
-                        className="h-full w-full object-contain"
-                      />
-                    ) : (
-                      <>
-                        <ImageIcon className="h-5 w-5" strokeWidth={1.5} />
-                        <span className="mt-1 text-center text-[9px] leading-tight font-medium tracking-wide uppercase">
-                          {edu.logoLabel}
-                        </span>
-                      </>
-                    )}
+                <SpotlightCard className="h-full rounded-2xl border border-white/10 bg-[#0B1226]/55 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#2C67ED]/45 hover:bg-[#0B1226]/75 sm:p-7">
+                  <div className="flex items-start justify-between gap-4">
+                    {/* Slot Logo Universitas / Sekolah */}
+                    {/* TODO: Masukkan path logo di src/data/portfolioData.ts pada properti logo */}
+                    <div
+                      data-placeholder={`education-logo-${edu.id}`}
+                      className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center overflow-hidden rounded-2xl border transition-colors ${
+                        edu.logo
+                          ? 'border-white/25 bg-white p-1 shadow-md'
+                          : 'border-dashed border-white/20 bg-white/[0.04] text-slate-400 group-hover:border-[#2C67ED]/50'
+                      }`}
+                    >
+                      {edu.logo ? (
+                        <img
+                          src={edu.logo}
+                          alt={edu.institution}
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <>
+                          <ImageIcon className="h-5 w-5" strokeWidth={1.5} />
+                          <span className="mt-1 text-center text-[9px] leading-tight font-medium tracking-wide uppercase">
+                            {edu.logoLabel}
+                          </span>
+                        </>
+                      )}
+                    </div>
+
+                    <span className="inline-flex rounded-full border border-[#2C67ED]/30 bg-[#2C67ED]/12 px-3 py-1 text-xs font-medium text-blue-300">
+                      {edu.period}
+                    </span>
                   </div>
 
-                  <span className="inline-flex rounded-full border border-[#2C67ED]/30 bg-[#2C67ED]/12 px-3 py-1 text-xs font-medium text-blue-300">
-                    {edu.period}
-                  </span>
-                </div>
-
-                <h4 className="mt-5 font-display text-xl font-bold text-[#F0F0FF]">
-                  {edu.institution}
-                </h4>
-                <p className="mt-1 text-sm font-medium text-blue-300/90">
-                  {edu.degree}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                  {edu.description}
-                </p>
+                  <h4 className="mt-5 font-display text-xl font-bold text-[#F0F0FF]">
+                    {edu.institution}
+                  </h4>
+                  <p className="mt-1 text-sm font-medium text-blue-300/90">
+                    {edu.degree}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                    {edu.description}
+                  </p>
+                </SpotlightCard>
               </motion.article>
             ))}
           </div>
@@ -251,49 +262,51 @@ export function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.55, delay: index * 0.08 }}
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0B1226]/55 p-6 backdrop-blur-xl transition-all duration-300 hover:border-[#2C67ED]/40 hover:bg-[#0B1226]/75 sm:p-7"
+                className="group"
               >
-                <div className="flex items-start justify-between gap-4">
-                  {/* Slot Logo Organisasi */}
-                  {/* TODO: Masukkan path logo organisasi di src/data/portfolioData.ts pada properti logo */}
-                  <div
-                    data-placeholder={`organization-logo-${org.id}`}
-                    className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center overflow-hidden rounded-2xl border transition-colors ${
-                      org.logo
-                        ? 'border-white/25 bg-white p-1 shadow-md'
-                        : 'border-dashed border-white/20 bg-white/[0.04] text-slate-400 group-hover:border-[#2C67ED]/50'
-                    }`}
-                  >
-                    {org.logo ? (
-                      <img
-                        src={org.logo}
-                        alt={org.name}
-                        className="h-full w-full object-contain"
-                      />
-                    ) : (
-                      <>
-                        <ImageIcon className="h-5 w-5" strokeWidth={1.5} />
-                        <span className="mt-1 text-center text-[9px] leading-tight font-medium tracking-wide uppercase">
-                          {org.logoLabel}
-                        </span>
-                      </>
-                    )}
+                <SpotlightCard className="h-full rounded-2xl border border-white/10 bg-[#0B1226]/55 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#2C67ED]/45 hover:bg-[#0B1226]/75 sm:p-7">
+                  <div className="flex items-start justify-between gap-4">
+                    {/* Slot Logo Organisasi */}
+                    {/* TODO: Masukkan path logo organisasi di src/data/portfolioData.ts pada properti logo */}
+                    <div
+                      data-placeholder={`organization-logo-${org.id}`}
+                      className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center overflow-hidden rounded-2xl border transition-colors ${
+                        org.logo
+                          ? 'border-white/25 bg-white p-1 shadow-md'
+                          : 'border-dashed border-white/20 bg-white/[0.04] text-slate-400 group-hover:border-[#2C67ED]/50'
+                      }`}
+                    >
+                      {org.logo ? (
+                        <img
+                          src={org.logo}
+                          alt={org.name}
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <>
+                          <ImageIcon className="h-5 w-5" strokeWidth={1.5} />
+                          <span className="mt-1 text-center text-[9px] leading-tight font-medium tracking-wide uppercase">
+                            {org.logoLabel}
+                          </span>
+                        </>
+                      )}
+                    </div>
+
+                    <span className="inline-flex rounded-full border border-[#2C67ED]/30 bg-[#2C67ED]/12 px-3 py-1 text-xs font-medium text-blue-300">
+                      {org.period}
+                    </span>
                   </div>
 
-                  <span className="inline-flex rounded-full border border-[#2C67ED]/30 bg-[#2C67ED]/12 px-3 py-1 text-xs font-medium text-blue-300">
-                    {org.period}
-                  </span>
-                </div>
-
-                <h4 className="mt-5 font-display text-xl font-bold text-[#F0F0FF]">
-                  {org.name}
-                </h4>
-                <p className="mt-1 text-sm font-medium text-blue-300/90">
-                  {org.role}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                  {org.description}
-                </p>
+                  <h4 className="mt-5 font-display text-xl font-bold text-[#F0F0FF]">
+                    {org.name}
+                  </h4>
+                  <p className="mt-1 text-sm font-medium text-blue-300/90">
+                    {org.role}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                    {org.description}
+                  </p>
+                </SpotlightCard>
               </motion.article>
             ))}
           </div>
